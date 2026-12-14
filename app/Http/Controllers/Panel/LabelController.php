@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Panel;
 
-use App\Support\SampleLabels;
+use App\Models\Label;
 use Illuminate\View\View;
 
 class LabelController
 {
     public function index(): View
     {
-        return view('panel.labels.index', ['labels' => SampleLabels::all()]);
+        return view('panel.labels.index', ['labels' => Label::with('category')->get()]);
     }
 }

@@ -35,4 +35,11 @@ class Label extends Model
     {
         return  $this->belongsTo(User::class);
     }
+
+    protected function casts(): array
+{
+    return [
+        'packaged_at' => 'date',
+    ];
+}
 }

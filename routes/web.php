@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\Route;
 //Pública
 Route::get('/', HomeController::class)->name('home');
 
-Route::get('/etiquetes/{id}', [LabelController::class, 'show'])
-    ->whereNumber('id')
+Route::get('/etiquetes/{label}', [LabelController::class, 'show'])
+    ->whereNumber('label')
     ->name('labels.show');
 
 //Login y registro
