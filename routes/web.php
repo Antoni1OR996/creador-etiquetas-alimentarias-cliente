@@ -21,5 +21,8 @@ Route::view('/registre', 'auth.register')->name('register');
 Route::prefix('panell')->name('panel.')->group(function () {
     Route::redirect('/', 'panell/etiquetes')->name('index');
 
-    Route::get('/etiquetes', [Panel\LabelController::class, 'index'])->name('labels.index');
+    Route::resource('etiquetes', Panel\LabelController::class)
+        ->except(['show'])
+        ->parameters(['etiquetes' => 'label'])
+        ->names('labels');
 });

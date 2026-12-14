@@ -7,10 +7,10 @@
                 <div class="mt-6 h-1 w-16 rounded-full bg-accent"></div>
             </div>
 
-            <x-button href="#">Nova etiqueta</x-button>
+            <x-button :href="route('panel.labels.create')">Nova etiqueta</x-button>
         </div>
 
-        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class=" mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($labels as $label)
             <x-label-card :label="$label">
                 <x-slot:footer>

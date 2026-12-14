@@ -37,9 +37,9 @@ class Label extends Model
     }
 
     protected function casts(): array
-{
-    return [
-        'packaged_at' => 'date',
-    ];
-}
+    {
+        return [
+            'packaged_at' => 'date',
+        ];
+    }
 }
