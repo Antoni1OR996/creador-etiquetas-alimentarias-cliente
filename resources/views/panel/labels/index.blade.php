@@ -1,5 +1,6 @@
 <x-layout>
     <x-slot:title>Les meues etiquetes</x-slot>
+        <x-flash />
 
         <div class="flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -14,9 +15,16 @@
             @forelse ($labels as $label)
             <x-label-card :label="$label">
                 <x-slot:footer>
-                    <div class="flex gap-6 font-semibold">
+                    <div class="flex items-center gap-6 font-semibold">
                         <a href="{{ route('labels.show', ['label' => $label]) }}" class="text-brand hover:underline">Veure</a>
-                        <a href="#" class="text-brand hover:underline">Editar</a>
+                        <a href="{{ route('panel.labels.edit', ['label' => $label]) }}" class="text-brand hover:underline">Editar</a>
+
+                        <form method="POST" action="{{ route('panel.labels.destroy', ['label' => $label]) }}"
+                            onsubmit="return confirm('Segur que vols esborrar esta etiqueta?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-brand hover:underline">Esborra</button>
+                        </form>
                     </div>
                     </x-slot>
             </x-label-card>

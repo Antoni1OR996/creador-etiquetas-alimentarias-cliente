@@ -4,6 +4,7 @@ use App\Http\Controllers\LabelController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Panel;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RegisterController;
 
 //Pública
 Route::get('/', HomeController::class)->name('home');
@@ -26,3 +27,5 @@ Route::prefix('panell')->name('panel.')->group(function () {
         ->parameters(['etiquetes' => 'label'])
         ->names('labels');
 });
+
+Route::post('/registre', [RegisterController::class, 'store'])->name('register.store');

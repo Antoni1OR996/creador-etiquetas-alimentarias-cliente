@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 
 #[Fillable([
     'category_id',
@@ -41,5 +43,11 @@ class Label extends Model
         return [
             'packaged_at' => 'date',
         ];
+    }
+
+    #[Scope]
+    protected function inCategory(Builder $query, int $categoryId): void
+    {
+        $query->when($categoryId, fn(Builder $query) => $query->where('category_id', $categoryId));
     }
 }

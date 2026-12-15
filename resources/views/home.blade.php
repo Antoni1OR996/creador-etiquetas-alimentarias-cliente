@@ -7,6 +7,21 @@
 
         <x-button :href="route('register')" class="mt-8">Crea la teua etiqueta</x-button>
 
+        <form method="GET" action="{{ route('home') }}" class="mt-14 flex flex-wrap items-end gap-4">
+            <x-select label="Filtra per categoria" name="category">
+                <option value="">Totes les categories</option>
+                @foreach ($categories as $category)
+                <option value="{{ $category->id }}" @selected($categoryId==$category->id)>{{ $category->name }}</option>
+                @endforeach
+            </x-select>
+
+            <x-button type="submit">Filtra</x-button>
+
+            @if ($categoryId)
+            <a href="{{ route('home') }}" class="pb-3 text-sm underline">Neteja el filtre</a>
+            @endif
+        </form>
+
         <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($labels as $label)
             <x-label-card :label="$label" class="transition hover:border-brand">
@@ -15,7 +30,9 @@
                     </x-slot>
             </x-label-card>
             @empty
-            <p class="text-lg text-ink/60">Encara no hi ha cap etiqueta publicada.</p>
+            <p class="text-lg text-ink/60">
+                {{ $categoryId ? 'No hi ha etiquetes en esta categoria.' : 'Encara no hi ha cap etiqueta publicada.' }}
+            </p>
             @endforelse
         </div>
         <div class="mt-12">
