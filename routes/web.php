@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Panel;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\LoginController;
 
 //Pública
 Route::get('/', HomeController::class)->name('home');
@@ -15,6 +16,7 @@ Route::get('/etiquetes/{label}', [LabelController::class, 'show'])
 
 //Login y registro
 Route::view('/accedir', 'auth.login')->name('login');
+Route::post('/accedir', [LoginController::class, 'authenticate'])->name('login.authenticate');
 
 Route::view('/registre', 'auth.register')->name('register');
 

@@ -6,7 +6,8 @@
             <h1 class="font-serif text-4xl font-semibold tracking-tight text-ink">Accedeix</h1>
             <p class="mt-3 text-lg text-ink/70">Entra per a crear i gestionar les teues etiquetes.</p>
 
-            <form method="POST" action="#" class="mt-10 space-y-6">
+            <form method="POST" action="{{ route('login.authenticate') }}" class="mt-10 space-y-6">
+                @csrf
                 <x-input label="Correu electrònic" name="email" type="email" autocomplete="email" />
                 <x-input label="Contrasenya" name="password" type="password" autocomplete="current-password" />
 
