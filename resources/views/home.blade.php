@@ -1,5 +1,6 @@
 <x-layout>
     <x-slot:title>Etiquetes publicades</x-slot>
+        <x-flash />
 
         <h1 class="font-serif text-5xl font-semibold tracking-tight text-ink sm:text-6xl">Etiquetes</h1>
         <div class="mt-6 h-1 w-16 rounded-full bg-accent"></div>

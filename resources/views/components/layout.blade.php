@@ -17,6 +17,12 @@
                 <a href="{{ route('home') }}" class="text-ink/70 transition hover:text-brand">Etiquetes</a>
                 <a href="{{ route('login') }}" class="text-ink/70 transition hover:text-brand">Accedeix</a>
                 <a href="{{ route('panel.labels.index') }}" class="text-ink/70 transition hover:text-brand">Les meues etiquetes</a>
+                @auth
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="cursor-pointer text-ink/70 transition hover:text-brand">Ix</button>
+                </form>
+                @endauth
             </div>
         </nav>
     </header>

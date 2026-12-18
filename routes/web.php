@@ -17,6 +17,7 @@ Route::get('/etiquetes/{label}', [LabelController::class, 'show'])
 //Login y registro
 Route::view('/accedir', 'auth.login')->name('login');
 Route::post('/accedir', [LoginController::class, 'authenticate'])->name('login.authenticate');
+Route::post('/eixir', [LoginController::class, 'logout'])->name('logout');
 
 Route::view('/registre', 'auth.register')->name('register');
 
