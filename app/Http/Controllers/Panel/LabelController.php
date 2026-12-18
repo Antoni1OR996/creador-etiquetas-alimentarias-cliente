@@ -8,6 +8,7 @@ use Illuminate\View\View;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\LabelRequest;
+use Illuminate\Support\Facades\Gate;
 
 class LabelController
 {
@@ -31,24 +32,30 @@ class LabelController
     }
 
     public function edit(Label $label): View
-    {
-        return view('panel.labels.edit', [
-            'label' => $label,
-            'categories' => Category::orderBy('name')->get(),
-        ]);
-    }
+{
+    Gate::authorize('update', $label);
 
-    public function update(LabelRequest $request, Label $label): RedirectResponse
-    {
-        $label->update($request->validated());
+    return view('panel.labels.edit', [
+        'label' => $label,
+        'categories' => Category::orderBy('name')->get(),
+    ]);
+}
 
-        return to_route('panel.labels.index')->with('status', 'Etiqueta actualitzada correctament.');
-    }
+public function update(LabelRequest $request, Label $label): RedirectResponse
+{
+    Gate::authorize('update', $label);
 
-    public function destroy(Label $label): RedirectResponse
-    {
-        $label->delete();
+    $label->update($request->validated());
 
-        return to_route('panel.labels.index')->with('status', 'Etiqueta esborrada correctament.');
-    }
+    return to_route('panel.labels.index')->with('status', 'Etiqueta actualitzada correctament.');
+}
+
+public function destroy(Label $label): RedirectResponse
+{
+    Gate::authorize('delete', $label);
+
+    $label->delete();
+
+    return to_route('panel.labels.index')->with('status', 'Etiqueta esborrada correctament.');
+}
 }

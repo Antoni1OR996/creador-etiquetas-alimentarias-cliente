@@ -6,7 +6,11 @@
         <div class="mt-6 h-1 w-16 rounded-full bg-accent"></div>
         <p class="mt-6 max-w-xl text-xl leading-relaxed text-ink/70">Les últimes etiquetes publicades.</p>
 
+        @auth
+        <x-button :href="route('panel.labels.create')" class="mt-8">Crea la teua etiqueta</x-button>
+        @else
         <x-button :href="route('register')" class="mt-8">Crea la teua etiqueta</x-button>
+        @endauth
 
         <form method="GET" action="{{ route('home') }}" class="mt-14 flex flex-wrap items-end gap-4">
             <x-select label="Filtra per categoria" name="category">

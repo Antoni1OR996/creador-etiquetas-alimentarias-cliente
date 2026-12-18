@@ -15,14 +15,20 @@
 
             <div class="flex items-center gap-6">
                 <a href="{{ route('home') }}" class="text-ink/70 transition hover:text-brand">Etiquetes</a>
-                <a href="{{ route('login') }}" class="text-ink/70 transition hover:text-brand">Accedeix</a>
-                <a href="{{ route('panel.labels.index') }}" class="text-ink/70 transition hover:text-brand">Les meues etiquetes</a>
+
                 @auth
+                <a href="{{ route('panel.labels.index') }}" class="text-ink/70 transition hover:text-brand">Les meues etiquetes</a>
+                <span class="font-semibold text-ink">{{ Auth::user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="cursor-pointer text-ink/70 transition hover:text-brand">Ix</button>
                 </form>
                 @endauth
+
+                @guest
+                <a href="{{ route('login') }}" class="text-ink/70 transition hover:text-brand">Accedeix</a>
+                <a href="{{ route('register') }}" class="text-ink/70 transition hover:text-brand">Registra't</a>
+                @endguest
             </div>
         </nav>
     </header>

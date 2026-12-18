@@ -32,3 +32,5 @@ Route::middleware('auth')->group(function () {
             ->names('labels');
     });
 });
+
+Route::fallback(fn() => abort(404));

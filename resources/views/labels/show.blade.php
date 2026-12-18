@@ -18,5 +18,8 @@
             <p class="mt-8 text-xl leading-relaxed text-ink/80">{{ $label->description }}</p>
             <p class="mt-6 text-ink/60">{{ number_format($label->net_weight_g, 0, ',', '.') }} g · Envasat el {{ $label->packaged_at->format('d/m/Y') }}</p>
             <p class="mt-10 text-ink/60">{{ $label->user->name }} · {{ $label->created_at->format('d/m/Y') }}</p>
+            @can('update', $label)
+            <x-button :href="route('panel.labels.edit', ['label' => $label])" class="mt-8">Edita esta etiqueta</x-button>
+            @endcan
         </article>
 </x-layout>
